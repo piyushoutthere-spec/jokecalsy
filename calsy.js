@@ -23,6 +23,32 @@ function clearall() {
     B=null;
 }
 
+//joke engine 
+async function getjoke(){
+    display.value = "Thinking...";
+
+    try {
+        const respn = await fetch(
+            "https://v2.jokeapi.dev/joke/Programming,Pun?safe-mode"
+        );
+
+        if (!respn.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await respn.json();
+
+        if (data.type == "single"){
+            display.value = data.joke;
+        }
+        else if (data.type == "twopart") {
+            display.value = data.setup;
+        }
+    } catch(error) {
+        display.value = "Even the API has no answer!";
+    }
+}
+
 for (let j=0; j < btnvalue.length; j++) {
     let value = btnvalue[j];
     let button = document.createElement("button");
@@ -46,32 +72,14 @@ for (let j=0; j < btnvalue.length; j++) {
         if(rightsym.includes(value)) {
 
             if(value== "=") {
-                if (A != null && opter !=null) {
-                    B= display.value;
-
-                    let numA = Number(A);
-                    let numB = Number(B);
-
-                    if(opter == "÷") {
-                        display.value = numA/numB;
-                    }
-                    else if (opter == "x") {
-                        display.value = numA*numB;
-                    }
-                    else if(opter == "-"){
-                        display.value = numA - numB;
-                    }
-                    else if(opter == "+") {
-                        display.value = numA+numB;
-                    }
-                    clearall()
-                }
+                getjoke();
+                clearall();
             }
             else {
                 opter = value;
                 A = display.value;
                 display.value= "";
-            }
+            }    
         }
 
         else if (topsym.includes(value)) {
