@@ -16,6 +16,11 @@ const buttons = document.getElementById("buttons");
 let A = 0;
 let opter = null;
 let B =null;
+let jktimer = null;
+
+let ishowjk = false;
+let islodjoke = false;
+let requestId = 0;
 
 function clearall() {
     A = null;
@@ -26,6 +31,9 @@ function clearall() {
 //joke engine 
 async function getjoke(){
     display.value = "Thinking...";
+
+    islodjoke= true;
+    const currentreq = ++requestId;
 
     try {
         const respn = await fetch(
@@ -38,14 +46,33 @@ async function getjoke(){
 
         const data = await respn.json();
 
+        if (currentreq !== requestId){
+            return;
+        }
+
+        islodjoke = false;
+        ishowjk = true;
+
         if (data.type == "single"){
             display.value = data.joke;
         }
         else if (data.type == "twopart") {
             display.value = data.setup;
+
+            jktimer = setTimeout(function() {
+                if (currentreq === requestId){
+                display.value = data.delivery;
+                jktimer = null;
+                }
+            }, 4000);
         }
     } catch(error) {
-        display.value = "Even the API has no answer!";
+
+        if(currentreq === requestId) {
+            islodjoke = false;
+            ishowjk = true;
+            display.value = "Even the API has no answer!";
+        }
     }
 }
 
@@ -68,6 +95,20 @@ for (let j=0; j < btnvalue.length; j++) {
     }
 
     button.addEventListener("click", function() {
+
+        // clear previous joke when new button is pressed
+        if (ishowjk || islodjoke) {
+
+            clearTimeout(jktimer);
+            jktimer = null;
+
+            requestId++;
+
+            ishowjk = false;
+            islodjoke=false;
+
+            display.value="";
+        }
 
         if(rightsym.includes(value)) {
 

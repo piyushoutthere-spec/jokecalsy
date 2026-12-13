@@ -4,15 +4,30 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>Jokeulator</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="style.css">
     </head>
 
     <body>
+        <main class="post">
 
-        <div id="calsy">
-            <input type="text" id="display" readonly>
-            <div id="buttons"></div>
-        </div>
+            <div class="side-text left">
+                <h1>THIS<br>IS<br>CALSY</h1>
+                <p>...BUT<br>NOT REALLY</p>
+            </div>
+
+            <div id="calsy">
+                <textarea id="display" readonly></textarea>
+                <div id="buttons"></div>
+            </div>
+
+            <div class="side-text right">
+                <h1>YES IT'S<br>SERIOUSLY<br>CALSY...</h1>
+                <p>TRY IT<br>OUT!</p>
+            </div>
+        </main>
 
         <script src="calsy.js"></script>
     </body>
