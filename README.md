@@ -6,8 +6,9 @@ I made a calculator which takes the input not give you the actual result instead
 I suggest you not to use this calsy while solving your maths Question! 
 
 ## Screenshots
-<img width="1917" height="908" alt="image" src="https://github.com/user-attachments/assets/ddfc2c1e-0e43-4fe5-8c73-c1dfa793f29b" />
-<img width="1912" height="892" alt="image" src="https://github.com/user-attachments/assets/8116d979-eff8-47f6-af53-1e77f0239acd" />
+<img width="1886" height="905" alt="image" src="https://github.com/user-attachments/assets/a8b159b4-190f-4641-bf3c-07fad4ca3822" />
+<img width="1897" height="907" alt="image" src="https://github.com/user-attachments/assets/162f9bb1-9fc0-4c14-a69a-441f9e748e47" />
+
 
 ## Tech stacks
 - HTML5
@@ -26,7 +27,7 @@ I suggest you not to use this calsy while solving your maths Question!
 - Please click the below link to access the website
 ### Executing program
 - Please click the below link
--
+- https://piyushoutthere-spec.github.io/jokecalsy/
 ## Help
 If the web fails to Open, please refresh the tab or open the link in new tab again.
 ## License
